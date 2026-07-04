@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Job Application</title>
+
+    <style>
+        * {
+            font-family: poppins;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #ede6f6;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .main {
+            height: 230px;
+            width: 40vw;
+            box-sizing: border-box;
+            background-color: white;
+            border-top: 12px solid #663ab5;
+            border-radius: 10px;
+            margin: 13px;
+            margin-bottom: 0;
+            padding: 10px;
+            padding-left: 30px;
+            font-size: 15px;
+        }
+        .main h1 {
+            font-size: 22px;
+        }
+        
+        .sh-ans, .para, .drdo, .fileup {
+            background-color: white;
+            box-sizing: border-box;
+            height: 150px;
+            width: 40vw;
+            margin: 13px;
+            padding: 10px;
+            padding-left: 30px;
+            margin-bottom: 0;
+            border-radius: 10px;
+        }
+      
+        input[type="text"],
+        [type="email"] {
+            border: none;
+            border-bottom: 1px solid black;
+            width: 90%;
+            padding: 5px;
+        }
+
+        button {
+            margin: 13px;
+            margin-left: 0;
+            margin-bottom: 0;
+            padding: 8px 19px;
+            border-radius: 3px;
+            background-color: #663ab5;
+            border: none;
+            color: white;
+        }
+        button:hover {
+            background-color: #452286;
+            transition: ease-in 200ms;
+        }
+        .rule {
+            width: 50vw;
+            margin-top: 15px;
+            font-size: 13px;
+            color: grey;
+        }
+        .policy {
+            font-size: 14px;
+            color: grey;
+        }
+        .policy a {
+            text-decoration: none;
+            color: grey;
+        }
+        
+        .Google {
+            text-align: center;
+        }
+        
+        @media only screen and (max-width: 1000px) {
+            .main, .rule, .policy, .Google {
+                width: 90vw;
+            }
+            .main {
+                height: 205px;
+                font-size: 16px;
+            }
+            .main h1 {
+                font-size: 18px;
+            }
+            .main p, h4 {
+                margin: 10px 0px;
+            }
+            h1 {
+                font-size: 25px;
+            }
+            input[type="text"],
+            [type="email"] {
+                padding: 5px;
+            }
+            button {
+                padding: 10px 22px;
+                border-radius: 5px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            display: none;
+        }
+
+        .loading-card {
+            width: 500px;
+            text-align: center;
+        }
+
+        .spinner8 {
+            font-size: 80px;
+            font-weight: bold;
+            color: #673ab7;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #673ab7;
+        }
+
+        #successScreen {
+            position: fixed;
+            inset: 0;
+            background: #eef3f8;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .success-card {
+            width: 650px;
+            max-width: 90%;
+            background: white;
+            border-radius: 18px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,.15);
+            animation: pop .6s ease;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .check-circle {
+            width: 130px;
+            margin: auto;
+        }
+
+        .check-circle svg {
+            width: 100%;
+        }
+
+        .circle {
+            fill: none;
+            stroke: #22c55e;
+            stroke-width: 6;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            animation: drawCircle 1s forwards;
+        }
+
+        .check {
+            fill: none;
+            stroke: #22c55e;
+            stroke-width: 7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 70;
+            stroke-dashoffset: 70;
+            animation: drawCheck .6s forwards 1s;
+        }
+
+        @keyframes drawCircle {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .success-card h3 {
+            color: #888;
+            letter-spacing: 2px;
+            margin-top: 25px;
+        }
+
+        .success-card h1 {
+            color: #222;
+            margin: 10px 0;
+        }
+
+        .success-text {
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .offer-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .offer-details div {
+            background: #f7f9fc;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .offer-details span {
+            display: block;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .offer-details strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 18px;
+        }
+
+        .selected {
+            color: #16a34a;
+        }
+
+        #offerBtn {
+            padding: 16px 34px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        #offerBtn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ===========================
+           Success → Love Transition
+        =========================== */
+
+        .fadeShrink {
+            animation: fadeShrink .8s forwards;
+        }
+
+        @keyframes fadeShrink {
+            0% { opacity: 1; transform: scale(1); }
+            60% { transform: scale(.94); }
+            100% { opacity: 0; transform: scale(.88); filter: brightness(1.35); }
+        }
+
+        /* Love letter appears */
+
+        .unfold {
+            animation: unfoldLetter 1.2s ease forwards;
+            transform-origin: center;
+        }
+
+        @keyframes unfoldLetter {
+            0% { opacity: 0; transform: scale(.7) translateY(50px); }
+            60% { opacity: .8; transform: scale(1.03) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Background */
+
+        .love-screen {
+            position: fixed;
+            inset: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe6ef, #fff8fb);
+            z-index: 99999;
+        }
+
+        .love-background {
+            position: absolute;
+            inset: 0;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ==========================
+           A4 Offer Letter Layout
+        ========================== */
+
+        .love-card {
+            position: relative;
+            /* A4 proportion logic bounding to viewport */
+            width: 90vw;
+            max-width: 700px;
+            height: 90vh;
+            max-height: 990px;
+            aspect-ratio: 1 / 1.414; /* A4 aspect ratio */
+            background: #fffef9;
+            padding: 2% 4%;
+            border-radius: 8px;
+            box-shadow: 0 25px 70px rgba(0,0,0,.22);
+            text-align: left;
+            z-index: 2;
+            border: 1px solid #e8d8b8;
+            font-family: "Times New Roman", serif;
+            overflow-y: hidden;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .heart-top {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 1%;
+        }
+
+        .love-card h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 2%;
+            color: #8b1e3f;
+            font-family: Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        .letter-content {
+            font-size: 15px;
+            line-height: 1.4;
+            color: #444;
+            text-align: justify;
+            flex-grow: 1;
+        }
+
+        .love-title {
+            text-align: center;
+            font-size: 17px;
+            color: #c2185b;
+            font-family: Georgia, serif;
+        }
+
+        .signature {
+            font-style: italic;
+            font-size: 16px;
+        }
+
+        .love-card h3 {
+            font-size: 16px;
+            color: #b71c5c;
+            font-family: cursive;
+        }
+
+        /* Button */
+
+        #acceptBtn {
+            display: block;
+            margin: auto auto 0;
+            width: 80%;
+            max-width: 280px;
+            padding: 14px;
+            border: none;
+            border-radius: 40px;
+            background: #c2185b;
+            color: white;
+            font-size: clamp(14px, 2.5vw, 17px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            text-align: center;
+        }
+
+        #acceptBtn:hover {
+            transform: translateY(-4px);
+        }
+
+        .line {
+            opacity: 0;
+            transform: translateY(10px);
+            margin-bottom: 1%;
+        }
+
+        .line.show {
+            animation: fadeParagraph .8s forwards;
+        }
+
+        @keyframes fadeParagraph {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .love-card::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 1px solid #d8c29a;
+            pointer-events: none;
+        }
+
+        /* ===================================================
+           Romantic Effects
+        =================================================== */
+
+        #effectsContainer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 999999;
+        }
+
+        .particle {
+            position: absolute;
+            top: -80px;
+            animation: fall linear forwards;
+        }
+
+        .rose::before { content: "🌹"; }
+        .heart::before { content: "❤️"; }
+        .sparkle::before { content: "✨"; }
+
+        @keyframes fall {
+            0% { transform: translateY(-120px) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            100% { transform: translateY(120vh) rotate(720deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="formContainer">
+
+        <form id="jobForm">
+
+            <div class="main">
+                <h1>NovaTech Solutions</h1>
+                <hr />
+                <p>
+                    NovaTech Solutions is a technology-driven company focused on building innovative software solutions for businesses across healthcare, finance, e-commerce, and cloud platforms. We are looking for enthusiastic graduates who are passionate about programming and eager to start their software development career.
+                </p>
+                <hr />
+                <h4 style="color: red;">* Indicates required question</h4>
+            </div>
+
+            <div class='sh-ans'>
+                <h3>First Name <span style="color: red;">*</span></h3>
+                <input type="text" name="shortAnswer" placeholder="First Name" id="" required>
+            </div>
+
+            <div class='sh-ans'>
+                <h3>Last Name <span style="color: red;">*</span></h3>
+                <input type="text" name="shortAnswer" placeholder="Last Name" id="" required>
+            </div>
+
+            <div class='sh-ans'>
+                <h3>Email <span style="color: red;">*</span></h3>
+                <input type="text" name="shortAnswer" placeholder="Email" id="" required>
+            </div>
+
+            <div class='sh-ans'>
+                <h3>Phone Number <span style="color: red;">*</span></h3>
+                <input type="text" name="shortAnswer" placeholder="Phone Number" id="" required>
+            </div>
+
+            <div class="para">
+                <h3>Address <span style="color: red;">*</span></h3>
+                <input type="text" name="shortAnswer" placeholder="Address" id="" required>
+            </div>
+
+            <div class="drdo">
+                <h3>Highest Qualification <span style="color: red;">*</span></h3>
+                <select name="dropDown">
+                    <option value="Option 1" id="" required>B.Tech</option>
+                    <option value="Option 2" id="" required>M.Tech</option>
+                </select>
+            </div>
+
+            <div class='sh-ans'>
+                <h3>Graduation Year <span style="color: red;">*</span></h3>
+                <input type="text" name="shortAnswer" placeholder="" id="" required>
+            </div>
+
+            <div class='sh-ans'>
+                <h3>CGPA <span style="color: red;">*</span></h3>
+                <input type="text" name="shortAnswer" placeholder="" id="" required>
+            </div>
+
+            <div class="fileup">
+                <h3>Resume Upload <span style="color: red;">*</span></h3>
+                <input type="file" name="fileUpload" id="" required>
+            </div> 
+
+            <div style="width: 40vw; display: flex; justify-content: space-between; align-items: center; margin: 20px auto; padding: 0 20px;">
+                <button id="sub" type="submit">Submit</button>
+                <span style="cursor: pointer; color: purple; text-decoration: underline;" id="clearFormButton">Clear Form</span>
+            </div>
+
+            <p class="rule">Never submit passwords through Google Forms</p>
+            <p class="policy">
+                This content is neither created nor endorsed by Google.
+                <a href="#">Report Abuse.</a> <a href="#">Terms of condition.</a>
+                <a href="#">Privacy Policy.</a>
+                <h1 class="Google" style="color: grey; font-weight: 550; width: 50vw;">Google Forms</h1>
+            </p>
+        </form>
+
+    </div>
+
+    <div id="loadingScreen" class="hidden">
+
+        <div class="loading-card">
+
+            <div class="spinner8">8</div>
+            <h2>Processing Application</h2>
+            <p id="loadingMessage">Uploading Application...</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="successScreen" class="hidden">
+
+        <div class="success-card">
+
+            <div class="check-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle class="circle" cx="50" cy="50" r="45"/>
+                    <path class="check" d="M28 53 L44 68 L72 36"/>
+                </svg>
+            </div>
+
+            <h3>APPLICATION STATUS</h3>
+            <h1>Congratulations!</h1>
+            <p class="success-text">Your application has been successfully reviewed.</p>
+
+            <div class="offer-details">
+                <div>
+                    <span>Position</span>
+                    <strong>Python Developer</strong>
+                </div>
+                <div>
+                    <span>Program</span>
+                    <strong>Graduate Hiring 2026</strong>
+                </div>
+                <div>
+                    <span>Status</span>
+                    <strong class="selected">SELECTED</strong>
+                </div>
+            </div>
+
+            <button id="offerBtn">View Offer Letter</button>
+
+        </div>
+
+    </div>
+
+    <div id="loveScreen" class="love-screen" style="display:none;">
+
+        <div class="love-background"></div>
+
+        <div class="love-card">
+
+            <div class="heart-top">❤️</div>
+
+            <h1>My Dearest Love,</h1>
+
+            <div class="letter-content">
+
+            <p class="line">
+                Congratulations! We are delighted to inform you that you have been selected for this very special offer.
+            </p>
+
+            <p class="line">
+                This position comes with only a few requirements: stay healthy, keep smiling, and continue being the beautiful person you already are.
+            </p>
+
+            <p class="line">
+                The responsibilities are surprisingly simple. Your job is to let me love you, love me back, make countless memories together, debug our misunderstandings whenever they appear, and always choose us over our little fights.
+            </p>
+
+            <p class="line">
+                After carefully reviewing your application, there was only one position I truly wanted to offer you.
+            </p>
+
+            <h2 class="love-title line">
+                ❤️ The Love of My Life ❤️
+            </h2>
+
+            <p class="line">
+                Thank you for bringing so much happiness, laughter, comfort, and peace into my life. Every moment with you has become a memory I'll always treasure.
+            </p>
+
+            <p class="line">
+                There is absolutely no pressure to accept this offer today. It doesn't expire, and there is no deadline. It'll patiently wait for you whenever you're ready.
+            </p>
+
+            <p class="line">
+                Until then, I'll keep loving you exactly the way I always have.
+            </p>
+
+            <p class="signature line">
+                Forever Yours,
+            </p>
+
+            <h3 class="line">Akash ❤️</h3>
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+</body>
+<script src="effects.js"></script>
+<script src="script.js"></script>
+</html>
